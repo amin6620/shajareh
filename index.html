@@ -1,21 +1,18 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <title>فرم شجره‌نامه</title>
-<meta name="claude:search" content="A very short Persian form for collecting family tree details. A relative types their name, father, spouse and children, then birth and death dates, then one button opens WhatsApp with the message already written; a photo can be added too. Large fields on white with a crimson header and needlework band. Also: family tree questionnaire, genealogy intake form.">
+<meta name="claude:search" content="A very short Persian form for collecting family tree details. A relative types their name, father, spouse and children, then birth and death dates, then one button opens WhatsApp with the message already written; a photo can be added too. Large fields on white with a turquoise header, a bright needlework band, and pink and yellow sections. Also: family tree questionnaire, genealogy intake form.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#1d1114;--soft:#6b565a;--line:#a58d91;--field:#fff;--red:#9c1530;--warn:#8a4b00}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#170d10;--ink:#f6e9ea;--soft:#bfa6aa;--line:#7d6166;--field:#291a1e;--red:#ff8fa3;--warn:#ffb95e}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#170d10;--ink:#f6e9ea;--soft:#bfa6aa;--line:#7d6166;--field:#291a1e;--red:#ff8fa3;--warn:#ffb95e}
+:root{color-scheme:only light;--bg:#fff;--ink:#17323a;--soft:#4f666d;--line:#7fa3aa;--field:#fff;--red:#c2185b;--warn:#a13c00}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Vazirmatn,Tahoma,"Geeza Pro",sans-serif}
-header{background:#9c1530;color:#fff;padding:18px 16px 14px}
+header{background:#007c89;color:#fff;padding:18px 16px 14px}
 header>*,form{max-width:560px;margin-inline:auto}
-h1{font-size:32px;line-height:1.2;margin-block:0 4px}header p{margin-block:0}
+h1{font-size:32px;line-height:1.2;margin-block:0 4px}h1 span{display:block;font-size:22px;font-weight:600;color:#ffe27a;margin-top:4px}header p{margin-block:0}
 .band{display:block;width:100%;height:18px}
 form{padding:8px 16px 32px}
-fieldset{border:0;margin:20px 0 0;padding:0}
-legend{font-size:22px;font-weight:700;padding:0;color:var(--red)}
+fieldset{border:0;margin:8px 0 0;padding:0}
 label{display:block;margin-top:10px;font-size:16px}
 label i{font-style:normal;color:var(--soft)}
 input[type=text]{display:block;width:100%;height:52px;font:inherit;color:inherit;background:var(--field);border:1.5px solid var(--line);border-radius:8px;padding:0 12px}
@@ -24,22 +21,23 @@ input.bad{border:3px solid #e07a10}
 .row{display:flex;gap:8px;margin-top:10px;align-items:center}.row input{flex:1}
 button{font:inherit;color:inherit;cursor:pointer;min-height:52px;border-radius:8px;border:1.5px solid var(--line);background:var(--field);padding:0 14px}
 .sex{flex:none;width:76px;font-weight:700}
-.sex[data-v="دختر"],.sex[data-v="زن"]{background:#ffe0bd;color:#1d1114}
-.sex[data-v="پسر"],.sex[data-v="مرد"]{background:#cfe9dc;color:#1d1114}
+.sex[data-v="دختر"],.sex[data-v="زن"]{background:#ffd3e4;color:#17323a}
+.sex[data-v="پسر"],.sex[data-v="مرد"]{background:#bfeaf1;color:#17323a}
 #add{width:100%;margin-top:10px;font-weight:700}
-#send{display:block;width:100%;border:0;padding:0;text-align:center;margin-top:26px;background:#1f7a4d;color:#fff;font-size:21px;font-weight:700;line-height:60px;border-radius:8px;text-decoration:none}
+#send{display:block;width:100%;border:0;padding:0;text-align:center;margin-top:26px;background:#0b8043;color:#fff;font-size:21px;font-weight:700;line-height:60px;border-radius:8px;text-decoration:none}
 details{margin-top:18px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px}
 details[open]{padding-bottom:14px}
+#dsp{background:#ffe9f1;border-color:#e58bb0}#dki{background:#fff3c4;border-color:#dba520}#dki summary{color:#9a4a00}
 summary{display:flex;align-items:center;gap:8px;min-height:60px;font-size:21px;font-weight:700;color:var(--red);cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary i{font-style:normal;font-weight:400;font-size:16px;color:var(--soft);flex:1}
 summary::after{content:"+";font-size:30px;line-height:1}details[open] summary::after{content:"−"}
-.check{display:flex;gap:10px;align-items:center;min-height:52px}.check input{width:26px;height:26px;accent-color:#9c1530}
+.check{display:flex;gap:10px;align-items:center;min-height:52px}.check input{width:26px;height:26px;accent-color:#c2185b}
 .pick{flex:1;margin:0;line-height:50px;text-align:center;font-size:18px;font-weight:700;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}.pick i{font-weight:400}.has i{display:none}
 #photo{position:absolute;opacity:0;width:1px;height:1px;flex:none}#photo:focus-visible+*{outline:3px solid #f08a24}
 #prev{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
 .kid{flex:1}.row .year{flex:none;width:88px;padding:0 8px}
-#sendpic{width:100%;margin-top:10px;background:#1f7a4d;color:#fff;border:0;font-size:19px;font-weight:700}
+#sendpic{width:100%;margin-top:10px;background:#0b8043;color:#fff;border:0;font-size:19px;font-weight:700}
 [hidden]{display:none!important}
 button#send{background:var(--line);color:#fff;font-size:19px}
 #only{margin:20px 0 -14px;font-size:16px}
@@ -47,16 +45,16 @@ button#send{background:var(--line);color:#fff;font-size:19px}
 #next{width:100%;margin-top:10px}
 #msg{color:var(--warn);margin:10px 0 0;min-height:1.6em}
 </style></head><body>
-<header><h1>شجره‌نامهٔ ما</h1><p>کمتر از یک دقیقه. فقط سه بخش.</p></header>
-<svg class="band" aria-hidden="true"><defs><pattern id="p" width="36" height="18" patternUnits="userSpaceOnUse"><path fill="#1d1114" d="M0 0h36v18H0z"/><path fill="#f08a24" d="M0 18 9 2l9 16z"/><path fill="#fff" d="m4.500 18 4.500-8 4.500 8z"/><path fill="#1f8a5b" d="m27 2 8 7-8 7-8-7z"/><path fill="#fff" d="m27 6 3.500 3-3.500 3-3.500-3z"/></pattern></defs><rect width="100%" height="18" fill="url(#p)"/></svg>
+<header><h1>شجره‌نامه <span>(اسماعیل‌زهی / شه‌بخش)</span></h1><p>کمتر از یک دقیقه</p></header>
+<svg class="band" aria-hidden="true"><defs><pattern id="p" width="36" height="18" patternUnits="userSpaceOnUse"><path fill="#ffd23f" d="M0 0h36v18H0z"/><path fill="#e0357a" d="M0 18 9 2l9 16z"/><path fill="#fff" d="m4.500 18 4.500-8 4.500 8z"/><path fill="#00a0ae" d="m27 2 8 7-8 7-8-7z"/><path fill="#fff" d="m27 6 3.500 3-3.500 3-3.500-3z"/></pattern></defs><rect width="100%" height="18" fill="url(#p)"/></svg>
 <form id="f" autocomplete="off">
-<fieldset><legend>خودتان</legend>
-<label for="name">نام شما <i>(یا کسی که برایش پر می‌کنید)</i></label><div class="row" style="margin-top:0"><input type="text" id="name"><button type="button" class="sex" id="sex" data-v="مرد" aria-label="مرد یا زن، برای تغییر بزنید">مرد</button></div>
+<fieldset>
+<label for="name">نام</label><div class="row" style="margin-top:0"><input type="text" id="name"><button type="button" class="sex" id="sex" data-v="مرد" aria-label="مرد یا زن، برای تغییر بزنید">مرد</button></div>
 <label for="father">نام پدر</label><input type="text" id="father">
 <label for="grand">نام پدربزرگ <i>(پدرِ پدر)</i></label><input type="text" id="grand">
 <label for="mother">نام مادر <i>(اگر خواستید)</i></label><input type="text" id="mother">
 <label for="birth">تاریخ تولد <i>(سال هم کافی است)</i></label><input type="text" id="birth" placeholder="مثلاً ۱۳۶۵ یا ۱۳۶۵/۴/۱۲">
-<label class="check"><input type="checkbox" id="dead"> این شخص فوت کرده است</label>
+<label class="check"><input type="checkbox" id="dead"> وفات</label>
 <div id="deathbox" hidden><label for="death">تاریخ وفات <i>(سال هم کافی است)</i></label><input type="text" id="death" placeholder="مثلاً ۱۳۹۸"></div>
 <div class="row"><label class="pick" for="photo">+ عکس <i>(اگر خواستید)</i></label><input type="file" id="photo" accept="image/*"><img id="prev" alt="عکس انتخاب‌شده" hidden><button type="button" id="nophoto" hidden>حذف عکس</button></div></fieldset>
 <details id="dsp"><summary>همسر <i>(اگر دارید یا داشته‌اید)</i></summary>
