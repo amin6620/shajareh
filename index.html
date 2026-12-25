@@ -28,6 +28,12 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:52px;border-radius:8
 .sex[data-v="پسر"],.sex[data-v="مرد"]{background:#cfe9dc;color:#1d1114}
 #add{width:100%;margin-top:10px;font-weight:700}
 #send{display:block;width:100%;border:0;padding:0;text-align:center;margin-top:26px;background:#1f7a4d;color:#fff;font-size:21px;font-weight:700;line-height:60px;border-radius:8px;text-decoration:none}
+details{margin-top:18px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px}
+details[open]{padding-bottom:14px}
+summary{display:flex;align-items:center;gap:8px;min-height:60px;font-size:21px;font-weight:700;color:var(--red);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary i{font-style:normal;font-weight:400;font-size:16px;color:var(--soft);flex:1}
+summary::after{content:"+";font-size:30px;line-height:1}details[open] summary::after{content:"−"}
 .check{display:flex;gap:10px;align-items:center;min-height:52px}.check input{width:26px;height:26px;accent-color:#9c1530}
 .pick{flex:1;margin:0;line-height:50px;text-align:center;font-size:18px;font-weight:700;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}.pick i{font-weight:400}.has i{display:none}
 #photo{position:absolute;opacity:0;width:1px;height:1px;flex:none}#photo:focus-visible+*{outline:3px solid #f08a24}
@@ -53,13 +59,13 @@ button#send{background:var(--line);color:#fff;font-size:19px}
 <label class="check"><input type="checkbox" id="dead"> این شخص فوت کرده است</label>
 <div id="deathbox" hidden><label for="death">تاریخ وفات <i>(سال هم کافی است)</i></label><input type="text" id="death" placeholder="مثلاً ۱۳۹۸"></div>
 <div class="row"><label class="pick" for="photo">+ عکس <i>(اگر خواستید)</i></label><input type="file" id="photo" accept="image/*"><img id="prev" alt="عکس انتخاب‌شده" hidden><button type="button" id="nophoto" hidden>حذف عکس</button></div></fieldset>
-<fieldset><legend>همسر</legend>
-<label for="spouse">نام همسر <i>(اگر دارید)</i></label><input type="text" id="spouse">
+<details id="dsp"><summary>همسر <i>(اگر دارید یا داشته‌اید)</i></summary>
+<label for="spouse">نام همسر</label><input type="text" id="spouse">
 <label for="sfather">نام پدر همسر <i>(اگر می‌دانید)</i></label><input type="text" id="sfather">
 <label for="smother">نام مادر همسر <i>(اگر می‌دانید)</i></label><input type="text" id="smother">
-<label for="sbirth">تاریخ تولد همسر <i>(سال هم کافی است)</i></label><input type="text" id="sbirth"></fieldset>
-<fieldset><legend>فرزندان</legend><div id="kids"></div>
-<button type="button" id="add">+ فرزند بعدی</button></fieldset>
+<label for="sbirth">تاریخ تولد همسر <i>(سال هم کافی است)</i></label><input type="text" id="sbirth"></details>
+<details id="dki"><summary>فرزندان <i>(اگر دارید)</i></summary><div id="kids"></div>
+<button type="button" id="add">+ فرزند بعدی</button></details>
 <p id="msg" role="status"></p>
 <p id="only">جواب شما فقط برای امین فرستاده می‌شود</p>
 <div id="sendbox"></div>
@@ -118,10 +124,12 @@ $('f').addEventListener('change',save);
 $('copy').onclick=()=>{const done=()=>$('copy').textContent='کپی شد. حالا در واتس‌اپ بچسبانید (Paste)';
   const old=()=>{const a=document.createElement('textarea');a.value=text();document.body.append(a);a.select();document.execCommand('copy')&&done();a.remove()};
   try{navigator.clipboard.writeText(text()).then(done,old)}catch(e){old()}};
-$('next').onclick=()=>{T.forEach(i=>{$(i).value='';$(i).classList.remove('bad')});flip($('sex'),'مرد');$('kids').innerHTML='';kid();$('dead').checked=false;$('deathbox').hidden=true;setPic();$('msg').textContent='';save();scrollTo(0,0);$('name').focus()};
+$('next').onclick=()=>{T.forEach(i=>{$(i).value='';$(i).classList.remove('bad')});flip($('sex'),'مرد');$('kids').innerHTML='';kid();$('dsp').open=$('dki').open=false;$('dead').checked=false;$('deathbox').hidden=true;setPic();$('msg').textContent='';save();scrollTo(0,0);$('name').focus()};
 let d;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(d&&d.v===2){$('dead').checked=d.d;$('deathbox').hidden=!d.d;T.forEach((i,n)=>$(i).value=d.t[n]||'');flip($('sex'),d.s);d.k.forEach(a=>kid(...a))}
 if(!$('kids').children.length)kid();
+// a saved draft reopens the sections that hold something
+$('dsp').open=['spouse','sfather','smother','sbirth'].some(i=>val(i));$('dki').open=kids().some(a=>a[0]);
 save();
 }
 </script></body></html>
