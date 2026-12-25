@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<title>فرم شجره‌نامه</title>
+<meta name="claude:search" content="A very short Persian form for collecting family tree details. A relative types their name, father, spouse and children, then birth and death dates, then one button opens WhatsApp with the message already written; a photo can be added too. Large fields on white with a crimson header and needlework band. Also: family tree questionnaire, genealogy intake form.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1d1114;--soft:#6b565a;--line:#a58d91;--field:#fff;--red:#9c1530;--warn:#8a4b00}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#170d10;--ink:#f6e9ea;--soft:#bfa6aa;--line:#7d6166;--field:#291a1e;--red:#ff8fa3;--warn:#ffb95e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#170d10;--ink:#f6e9ea;--soft:#bfa6aa;--line:#7d6166;--field:#291a1e;--red:#ff8fa3;--warn:#ffb95e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Vazirmatn,Tahoma,"Geeza Pro",sans-serif}
+header{background:#9c1530;color:#fff;padding:18px 16px 14px}
+header>*,form{max-width:560px;margin-inline:auto}
+h1{font-size:32px;line-height:1.2;margin-block:0 4px}header p{margin-block:0}
+.band{display:block;width:100%;height:18px}
+form{padding:8px 16px 32px}
+fieldset{border:0;margin:20px 0 0;padding:0}
+legend{font-size:22px;font-weight:700;padding:0;color:var(--red)}
+label{display:block;margin-top:10px;font-size:16px}
+label i{font-style:normal;color:var(--soft)}
+input[type=text]{display:block;width:100%;height:52px;font:inherit;color:inherit;background:var(--field);border:1.5px solid var(--line);border-radius:8px;padding:0 12px}
+input.bad{border:3px solid #e07a10}
+:focus-visible{outline:3px solid #f08a24;outline-offset:1px}
+.row{display:flex;gap:8px;margin-top:10px;align-items:center}.row input{flex:1}
+button{font:inherit;color:inherit;cursor:pointer;min-height:52px;border-radius:8px;border:1.5px solid var(--line);background:var(--field);padding:0 14px}
+.sex{flex:none;width:76px;font-weight:700}
+.sex[data-v="دختر"],.sex[data-v="زن"]{background:#ffe0bd;color:#1d1114}
+.sex[data-v="پسر"],.sex[data-v="مرد"]{background:#cfe9dc;color:#1d1114}
+#add{width:100%;margin-top:10px;font-weight:700}
+#send{display:block;width:100%;border:0;padding:0;text-align:center;margin-top:26px;background:#1f7a4d;color:#fff;font-size:21px;font-weight:700;line-height:60px;border-radius:8px;text-decoration:none}
+.check{display:flex;gap:10px;align-items:center;min-height:52px}.check input{width:26px;height:26px;accent-color:#9c1530}
+.pick{flex:1;margin:0;line-height:50px;text-align:center;font-size:18px;font-weight:700;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}.pick i{font-weight:400}.has i{display:none}
+#photo{position:absolute;opacity:0;width:1px;height:1px;flex:none}#photo:focus-visible+*{outline:3px solid #f08a24}
+#prev{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
+.kid{flex:1}.row .year{flex:none;width:88px;padding:0 8px}
+#sendpic{width:100%;margin-top:10px;background:#1f7a4d;color:#fff;border:0;font-size:19px;font-weight:700}
+[hidden]{display:none!important}
+button#send{background:var(--line);color:#fff;font-size:19px}
+#copy{width:100%;margin-top:10px}
+#next{width:100%;margin-top:10px}
+#msg{color:var(--warn);margin:10px 0 0;min-height:1.6em}
+</style></head><body>
+<header><h1>شجره‌نامهٔ ما</h1><p>کمتر از یک دقیقه. فقط سه بخش.</p></header>
+<svg class="band" aria-hidden="true"><defs><pattern id="p" width="36" height="18" patternUnits="userSpaceOnUse"><path fill="#1d1114" d="M0 0h36v18H0z"/><path fill="#f08a24" d="M0 18 9 2l9 16z"/><path fill="#fff" d="m4.500 18 4.500-8 4.500 8z"/><path fill="#1f8a5b" d="m27 2 8 7-8 7-8-7z"/><path fill="#fff" d="m27 6 3.500 3-3.500 3-3.500-3z"/></pattern></defs><rect width="100%" height="18" fill="url(#p)"/></svg>
+<form id="f" autocomplete="off">
+<fieldset><legend>خودتان</legend>
+<label for="name">نام شما <i>(یا کسی که برایش پر می‌کنید)</i></label><div class="row" style="margin-top:0"><input type="text" id="name"><button type="button" class="sex" id="sex" data-v="مرد" aria-label="مرد یا زن، برای تغییر بزنید">مرد</button></div>
+<label for="father">نام پدر</label><input type="text" id="father">
+<label for="grand">نام پدربزرگ <i>(پدرِ پدر)</i></label><input type="text" id="grand">
+<label for="mother">نام مادر <i>(اگر خواستید)</i></label><input type="text" id="mother">
+<label for="birth">تاریخ تولد <i>(سال هم کافی است)</i></label><input type="text" id="birth" placeholder="مثلاً ۱۳۶۵ یا ۱۳۶۵/۴/۱۲">
+<label class="check"><input type="checkbox" id="dead"> این شخص فوت کرده است</label>
+<div id="deathbox" hidden><label for="death">تاریخ وفات <i>(سال هم کافی است)</i></label><input type="text" id="death" placeholder="مثلاً ۱۳۹۸"></div>
+<div class="row"><label class="pick" for="photo">+ عکس <i>(اگر خواستید)</i></label><input type="file" id="photo" accept="image/*"><img id="prev" alt="عکس انتخاب‌شده" hidden><button type="button" id="nophoto" hidden>حذف عکس</button></div></fieldset>
+<fieldset><legend>همسر</legend>
+<label for="spouse">نام همسر <i>(اگر دارید)</i></label><input type="text" id="spouse">
+<label for="sfather">نام پدر همسر <i>(اگر می‌دانید)</i></label><input type="text" id="sfather">
+<label for="smother">نام مادر همسر <i>(اگر می‌دانید)</i></label><input type="text" id="smother">
+<label for="sbirth">تاریخ تولد همسر <i>(سال هم کافی است)</i></label><input type="text" id="sbirth"></fieldset>
+<fieldset><legend>فرزندان</legend><div id="kids"></div>
+<button type="button" id="add">+ فرزند بعدی</button></fieldset>
+<p id="msg" role="status"></p>
+<div id="sendbox"></div>
+<button type="button" id="copy" hidden>اگر واتس‌اپ باز نشد: کپی متن</button>
+<button type="button" id="sendpic" hidden>۲. ارسال عکس</button>
+<p id="picnote" hidden>عکس همراه متن فرستاده نمی‌شود. بعد از فرستادن متن، همان عکس را در همان گفتگو بفرستید.</p>
+<button type="button" id="next">پاک کردن و نوشتن نفر بعدی</button>
+</form>
+<script>
+{
+// Put a WhatsApp number here (country code, digits only) and the message goes straight to it.
+// Left empty, WhatsApp asks which chat to send to.
+const TO='';
+const $=i=>document.getElementById(i),T=['name','father','grand','mother','birth','death','spouse','sfather','sbirth','smother'],KEY='shajareh-form';
+const flip=(b,v)=>{b.dataset.v=b.textContent=v};
+function kid(n='',s='پسر',y=''){const r=document.createElement('div');r.className='row';
+  r.innerHTML='<input type="text" class="kid" placeholder="نام فرزند" aria-label="نام فرزند"><input type="text" class="year" inputmode="numeric" placeholder="سال تولد" aria-label="سال تولد فرزند"><button type="button" class="sex" aria-label="پسر یا دختر، برای تغییر بزنید"></button>';
+  r.firstChild.value=n;r.children[1].value=y;const b=r.lastChild;flip(b,s);b.onclick=()=>{flip(b,b.dataset.v==='پسر'?'دختر':'پسر');save()};$('kids').append(r);return r}
+const val=i=>$(i).value.trim();
+const kids=()=>[...$('kids').children].map(r=>[r.firstChild.value.trim(),r.lastChild.dataset.v,r.children[1].value.trim()]);
+let pic=null;
+function text(){const l=['شجره‌نامه',`نام: ${val('name')} (${$('sex').dataset.v})`];
+  if(val('father'))l.push(`پدر: ${val('father')}`);if(val('grand'))l.push(`پدربزرگ: ${val('grand')}`);
+  if(val('mother'))l.push(`مادر: ${val('mother')}`);
+  if(val('birth'))l.push(`تولد: ${val('birth')}`);
+  if($('dead').checked)l.push('وفات: '+(val('death')||'بله، تاریخ نامعلوم'));
+  if(val('spouse'))l.push(`همسر: ${val('spouse')}`+(val('sfather')?`، پدر ${val('sfather')}`:'')+(val('smother')?`، مادر ${val('smother')}`:'')+(val('sbirth')?`، تولد ${val('sbirth')}`:''));
+  const k=kids().filter(a=>a[0]);if(k.length)l.push('فرزندان: '+k.map(a=>`${a[0]} (${a[1]}${a[2]?`، ${a[2]}`:''})`).join('، '));if(pic)l.push('عکس: جداگانه می‌فرستم');return l.join('\n')}
+// Some in-app browsers open a link even when the page cancels the tap, or keep its first address.
+// So the WhatsApp link exists only once the name is filled, and is made anew on every change.
+const missing=()=>['name'].filter(i=>!val(i));
+let share=false,shown=null;
+function drawSend(){const ok=!missing().length,now=ok+'|'+share+'|'+text();
+  // leaving a field fires 'change' in the middle of a tap: replacing the link then would lose the tap
+  if(now===shown)return;shown=now;$('copy').hidden=!ok;$('copy').textContent='اگر واتس‌اپ باز نشد: کپی متن';
+  const e=document.createElement(ok?'a':'button');e.id='send';e.textContent=!ok?'اول نام را بنویسید':share?'۱. ارسال متن در واتس‌اپ':'ارسال در واتس‌اپ';
+  if(ok){e.href=`https://wa.me/${TO}?text=`+encodeURIComponent(text());e.target='_blank';e.rel='noopener'}
+  else{e.type='button';e.onclick=()=>{const m=missing();if(!m.length){drawSend();return}
+    m.forEach(i=>$(i).classList.add('bad'));$(m[0]).focus()}}
+  $('sendbox').replaceChildren?$('sendbox').replaceChildren(e):($('sendbox').innerHTML='',$('sendbox').append(e))}
+function save(){drawSend();if(!missing().length)$('msg').textContent='';
+  try{localStorage.setItem(KEY,JSON.stringify({t:T.map(i=>$(i).value),s:$('sex').dataset.v,k:kids(),v:2,d:$('dead').checked}))}catch(e){}}
+$('sex').onclick=()=>{flip($('sex'),$('sex').dataset.v==='مرد'?'زن':'مرد');save()};
+$('dead').onchange=()=>{$('deathbox').hidden=!$('dead').checked;save()};
+// WhatsApp links carry text only, so the photo goes in a second step through the phone's share sheet
+function setPic(f){pic=f||null;URL.revokeObjectURL($('prev').src);if(pic)$('prev').src=URL.createObjectURL(pic);else{$('prev').removeAttribute('src');$('photo').value=''}
+  $('prev').hidden=$('nophoto').hidden=!pic;document.querySelector('.pick').classList.toggle('has',!!pic);let can=false;try{can=!!pic&&!!navigator.canShare&&navigator.canShare({files:[pic]})}catch(e){}
+  $('sendpic').hidden=!can;$('picnote').hidden=!pic||can;share=can;save()}
+$('photo').onchange=e=>{if(e.target.files[0])setPic(e.target.files[0])};
+$('nophoto').onclick=()=>setPic();
+$('sendpic').onclick=async()=>{try{await navigator.share({files:[pic]})}catch(e){if(e.name!=='AbortError'){$('sendpic').hidden=true;$('picnote').hidden=false}}};
+$('add').onclick=()=>{kid().firstChild.focus();save()};
+$('f').oninput=e=>{e.target.classList.remove('bad');save()};
+$('f').onsubmit=e=>e.preventDefault();
+$('f').addEventListener('change',save);
+$('copy').onclick=()=>{const done=()=>$('copy').textContent='کپی شد. حالا در واتس‌اپ بچسبانید (Paste)';
+  const old=()=>{const a=document.createElement('textarea');a.value=text();document.body.append(a);a.select();document.execCommand('copy')&&done();a.remove()};
+  try{navigator.clipboard.writeText(text()).then(done,old)}catch(e){old()}};
+$('next').onclick=()=>{T.forEach(i=>{$(i).value='';$(i).classList.remove('bad')});flip($('sex'),'مرد');$('kids').innerHTML='';kid();$('dead').checked=false;$('deathbox').hidden=true;setPic();$('msg').textContent='';save();scrollTo(0,0);$('name').focus()};
+let d;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(d&&d.v===2){$('dead').checked=d.d;$('deathbox').hidden=!d.d;T.forEach((i,n)=>$(i).value=d.t[n]||'');flip($('sex'),d.s);d.k.forEach(a=>kid(...a))}
+if(!$('kids').children.length)kid();
+save();
+}
+</script></body></html>
