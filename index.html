@@ -36,6 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:52px;border-radius:8
 #sendpic{width:100%;margin-top:10px;background:#1f7a4d;color:#fff;border:0;font-size:19px;font-weight:700}
 [hidden]{display:none!important}
 button#send{background:var(--line);color:#fff;font-size:19px}
+#only{margin:20px 0 -14px;font-size:16px}
 #copy{width:100%;margin-top:10px}
 #next{width:100%;margin-top:10px}
 #msg{color:var(--warn);margin:10px 0 0;min-height:1.6em}
@@ -60,9 +61,10 @@ button#send{background:var(--line);color:#fff;font-size:19px}
 <fieldset><legend>فرزندان</legend><div id="kids"></div>
 <button type="button" id="add">+ فرزند بعدی</button></fieldset>
 <p id="msg" role="status"></p>
+<p id="only">جواب شما فقط برای امین فرستاده می‌شود، نه برای گروه.</p>
 <div id="sendbox"></div>
 <button type="button" id="copy" hidden>اگر واتس‌اپ باز نشد: کپی متن</button>
-<button type="button" id="sendpic" hidden>۲. ارسال عکس</button>
+<button type="button" id="sendpic" hidden>۲. ارسال عکس (در واتس‌اپ امین را انتخاب کنید)</button>
 <p id="picnote" hidden>عکس همراه متن فرستاده نمی‌شود. بعد از فرستادن متن، همان عکس را در همان گفتگو بفرستید.</p>
 <button type="button" id="next">پاک کردن و نوشتن نفر بعدی</button>
 </form>
@@ -70,7 +72,7 @@ button#send{background:var(--line);color:#fff;font-size:19px}
 {
 // Put a WhatsApp number here (country code, digits only) and the message goes straight to it.
 // Left empty, WhatsApp asks which chat to send to.
-const TO='';
+const TO='41787001620';
 const $=i=>document.getElementById(i),T=['name','father','grand','mother','birth','death','spouse','sfather','sbirth','smother'],KEY='shajareh-form';
 const flip=(b,v)=>{b.dataset.v=b.textContent=v};
 function kid(n='',s='پسر',y=''){const r=document.createElement('div');r.className='row';
@@ -93,7 +95,7 @@ let share=false,shown=null;
 function drawSend(){const ok=!missing().length,now=ok+'|'+share+'|'+text();
   // leaving a field fires 'change' in the middle of a tap: replacing the link then would lose the tap
   if(now===shown)return;shown=now;$('copy').hidden=!ok;$('copy').textContent='اگر واتس‌اپ باز نشد: کپی متن';
-  const e=document.createElement(ok?'a':'button');e.id='send';e.textContent=!ok?'اول نام را بنویسید':share?'۱. ارسال متن در واتس‌اپ':'ارسال در واتس‌اپ';
+  const e=document.createElement(ok?'a':'button');e.id='send';e.textContent=!ok?'اول نام را بنویسید':share?'۱. ارسال متن به امین':'ارسال به امین در واتس‌اپ';
   if(ok){e.href=`https://wa.me/${TO}?text=`+encodeURIComponent(text());e.target='_blank';e.rel='noopener'}
   else{e.type='button';e.onclick=()=>{const m=missing();if(!m.length){drawSend();return}
     m.forEach(i=>$(i).classList.add('bad'));$(m[0]).focus()}}
