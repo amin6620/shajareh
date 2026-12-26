@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:52px;border-radius:8
 .two [aria-pressed=true]{border:2.5px solid #17323a}.two [aria-pressed=true]::before{content:"✓ "}
 .two .f[aria-pressed=true]{background:#ffd3e4;color:#17323a}
 .two .m[aria-pressed=true]{background:#bfeaf1;color:#17323a}
-#add{width:100%;margin-top:10px;font-weight:700}
+#add,#addsp{width:100%;margin-top:10px;font-weight:700}
 #send{display:block;width:100%;border:0;padding:0;text-align:center;margin-top:26px;background:#0b8043;color:#fff;font-size:21px;font-weight:700;line-height:60px;border-radius:8px;text-decoration:none}
 details{margin-top:18px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px}
 details[open]{padding-bottom:14px}
@@ -36,6 +36,8 @@ summary::after{content:"+";font-size:30px;line-height:1}details[open] summary::a
 .pick{flex:1;margin:0;line-height:50px;text-align:center;font-size:18px;font-weight:700;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}.pick i{font-weight:400}.has i{display:none}
 #photo{position:absolute;opacity:0;width:1px;height:1px;flex:none}#photo:focus-visible+*{outline:3px solid #f08a24}
 #prev{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
+.sprow+.sprow{margin-top:16px;padding-top:6px;border-top:1.5px solid #e58bb0}
+.of{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.of button{padding:0 12px}.of [aria-pressed=true]{border:2.5px solid #17323a;background:#ffd3e4;font-weight:700}.of [aria-pressed=true]::before{content:"✓ "}
 .kidrow{padding-bottom:12px;border-bottom:1.5px solid #dba520}.kidrow .two{margin-top:8px}
 .kid{flex:1}.row .year{flex:none;width:88px;padding:0 8px}
 #sendpic{width:100%;margin-top:10px;background:#0b8043;color:#fff;border:0;font-size:19px;font-weight:700}
@@ -58,10 +60,8 @@ button#send{background:var(--line);color:#fff;font-size:19px}
 <label for="mother">نام مادر <i>(اگر خواستید)</i></label><input type="text" id="mother">
 <label for="birth">تاریخ تولد <i>(سال هم کافی است)</i></label><input type="text" id="birth" placeholder="مثلاً ۱۳۶۵ یا ۱۳۶۵/۴/۱۲"></fieldset>
 <details id="dsp"><summary>همسر <i>(اگر دارید یا داشته‌اید)</i></summary>
-<label for="spouse">نام همسر</label><input type="text" id="spouse">
-<label for="sfather">نام پدر همسر <i>(اگر می‌دانید)</i></label><input type="text" id="sfather">
-<label for="smother">نام مادر همسر <i>(اگر می‌دانید)</i></label><input type="text" id="smother">
-<label for="sbirth">تاریخ تولد همسر <i>(سال هم کافی است)</i></label><input type="text" id="sbirth"></details>
+<div id="sps"></div>
+<button type="button" id="addsp">+ همسر دیگر</button></details>
 <details id="dki"><summary>فرزندان <i>(اگر دارید)</i></summary><div id="kids"></div>
 <button type="button" id="add">+ فرزند بعدی</button></details>
 <p id="msg" role="status"></p>
@@ -77,23 +77,37 @@ button#send{background:var(--line);color:#fff;font-size:19px}
 // Put a WhatsApp number here (country code, digits only) and the message goes straight to it.
 // Left empty, WhatsApp asks which chat to send to.
 const TO='41787001620';
-const $=i=>document.getElementById(i),T=['name','father','grand','mother','birth','death','spouse','sfather','sbirth','smother'],KEY='shajareh-form';
+const $=i=>document.getElementById(i),T=['name','father','grand','mother','birth','death'],KEY='shajareh-form';
 // two buttons, neither chosen at first; a tap marks one
 const mark=(p,v)=>{p.dataset.v=v||'';[...p.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===p.dataset.v))};
 const pair=(p,m,f,v)=>{p.innerHTML=`<button type="button" class="m">${m}</button><button type="button" class="f">${f}</button>`;[...p.children].forEach(b=>b.onclick=()=>{mark(p,b.textContent);save()});mark(p,v)};
-function kid(n='',s='',y=''){const r=document.createElement('div');r.className='kidrow';
-  r.innerHTML='<div class="row"><input type="text" class="kid" placeholder="نام فرزند" aria-label="نام فرزند"><input type="text" class="year" inputmode="numeric" placeholder="سال تولد" aria-label="سال تولد فرزند"></div><div class="two" role="group" aria-label="پسر یا دختر"></div>';
-  r.querySelector('.kid').value=n;r.querySelector('.year').value=y;pair(r.lastChild,'پسر','دختر',s);$('kids').append(r);return r}
+// one block per spouse: name, father, mother, birth
+let spn=0;
+function spouse(v=[]){const r=document.createElement('div'),n=++spn;r.className='sprow';
+  r.innerHTML=[['نام همسر',''],['نام پدر همسر','(اگر می‌دانید)'],['نام مادر همسر','(اگر می‌دانید)'],['تاریخ تولد همسر','(سال هم کافی است)']].map((a,i)=>`<label for="s${n}-${i}">${a[0]} <i>${a[1]}</i></label><input type="text" id="s${n}-${i}">`).join('');
+  [...r.querySelectorAll('input')].forEach((e,i)=>e.value=v[i]||'');$('sps').append(r);return r}
+const spouses=()=>[...$('sps').children].map(r=>[...r.querySelectorAll('input')].map(e=>e.value.trim()));
+// with two or more spouses, every child gets a row of buttons to say which one is the other parent
+function drawOf(){const s=spouses(),named=s.map((a,i)=>[a[0],i]).filter(a=>a[0]);
+  [...$('kids').children].forEach(r=>{const o=r.querySelector('.of');o.hidden=named.length<2;if(o.hidden)return;
+    const word=$('sex').dataset.v==='زن'?'پدر:':'مادر:',now=word+JSON.stringify(named)+r.dataset.of;if(o.dataset.now===now)return;o.dataset.now=now;
+    o.textContent=word;named.forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.setAttribute('aria-pressed',r.dataset.of===String(a[1]));
+      b.onclick=()=>{r.dataset.of=a[1];save()};o.append(b)})})}
+function kid(n='',s='',y='',of=''){const r=document.createElement('div');r.className='kidrow';r.dataset.of=of;
+  r.innerHTML='<div class="row"><input type="text" class="kid" placeholder="نام فرزند" aria-label="نام فرزند"><input type="text" class="year" inputmode="numeric" placeholder="سال تولد" aria-label="سال تولد فرزند"></div><div class="two" role="group" aria-label="پسر یا دختر"></div><div class="of" role="group" hidden></div>';
+  r.querySelector('.kid').value=n;r.querySelector('.year').value=y;pair(r.querySelector('.two'),'پسر','دختر',s);$('kids').append(r);return r}
 const val=i=>$(i).value.trim();
-const kids=()=>[...$('kids').children].map(r=>[r.querySelector('.kid').value.trim(),r.lastChild.dataset.v,r.querySelector('.year').value.trim()]);
+const kids=()=>[...$('kids').children].map(r=>[r.querySelector('.kid').value.trim(),r.querySelector('.two').dataset.v,r.querySelector('.year').value.trim(),r.dataset.of]);
 let pic=null;
 function text(){const l=['شجره‌نامه',`نام: ${val('name')}`+($('sex').dataset.v?` (${$('sex').dataset.v})`:'')];
   if(val('father'))l.push(`پدر: ${val('father')}`);if(val('grand'))l.push(`پدربزرگ: ${val('grand')}`);
   if(val('mother'))l.push(`مادر: ${val('mother')}`);
   if(val('birth'))l.push(`تولد: ${val('birth')}`);
   if($('dead').checked)l.push('وفات: '+(val('death')||'بله، تاریخ نامعلوم'));
-  if(val('spouse'))l.push(`همسر: ${val('spouse')}`+(val('sfather')?`، پدر ${val('sfather')}`:'')+(val('smother')?`، مادر ${val('smother')}`:'')+(val('sbirth')?`، تولد ${val('sbirth')}`:''));
-  const k=kids().filter(a=>a[0]);if(k.length)l.push('فرزندان: '+k.map(a=>a[0]+(a[1]||a[2]?` (${[a[1],a[2]].filter(Boolean).join('، ')})`:'')).join('، '));if(pic)l.push('عکس: جداگانه می‌فرستم');return l.join('\n')}
+  const sp=spouses(),named=sp.filter(a=>a[0]);
+  named.forEach((a,i)=>l.push(`همسر${named.length>1?' '+'۱۲۳۴۵۶۷۸۹'[i]:''}: ${a[0]}`+(a[1]?`، پدر ${a[1]}`:'')+(a[2]?`، مادر ${a[2]}`:'')+(a[3]?`، تولد ${a[3]}`:'')));
+  const of=a=>named.length>1&&a[3]!==''&&sp[a[3]]&&sp[a[3]][0]?($('sex').dataset.v==='زن'?'پدر ':'مادر ')+sp[a[3]][0]:'';
+  const k=kids().filter(a=>a[0]);if(k.length)l.push('فرزندان: '+k.map(a=>a[0]+([a[1],a[2],of(a)].some(Boolean)?` (${[a[1],a[2],of(a)].filter(Boolean).join('، ')})`:'')).join('، '));if(pic)l.push('عکس: جداگانه می‌فرستم');return l.join('\n')}
 // Some in-app browsers open a link even when the page cancels the tap, or keep its first address.
 // So the WhatsApp link exists only once the name is filled, and is made anew on every change.
 const missing=()=>['name'].filter(i=>!val(i));
@@ -106,8 +120,8 @@ function drawSend(){const ok=!missing().length,now=ok+'|'+share+'|'+text();
   else{e.type='button';e.onclick=()=>{const m=missing();if(!m.length){drawSend();return}
     m.forEach(i=>$(i).classList.add('bad'));$(m[0]).focus()}}
   $('sendbox').replaceChildren?$('sendbox').replaceChildren(e):($('sendbox').innerHTML='',$('sendbox').append(e))}
-function save(){drawSend();if(!missing().length)$('msg').textContent='';
-  try{localStorage.setItem(KEY,JSON.stringify({t:T.map(i=>$(i).value),s:$('sex').dataset.v,k:kids(),v:3,d:$('dead').checked}))}catch(e){}}
+function save(){drawOf();drawSend();$('addsp').hidden=$('sps').children.length>8;if(!missing().length)$('msg').textContent='';
+  try{localStorage.setItem(KEY,JSON.stringify({t:T.map(i=>$(i).value),s:$('sex').dataset.v,k:kids(),p:spouses(),v:4,d:$('dead').checked}))}catch(e){}}
 $('dead').onchange=()=>{$('deathbox').hidden=!$('dead').checked;save()};
 // WhatsApp links carry text only, so the photo goes in a second step through the phone's share sheet
 function setPic(f){pic=f||null;URL.revokeObjectURL($('prev').src);if(pic)$('prev').src=URL.createObjectURL(pic);else{$('prev').removeAttribute('src');$('photo').value=''}
@@ -116,6 +130,7 @@ function setPic(f){pic=f||null;URL.revokeObjectURL($('prev').src);if(pic)$('prev
 $('photo').onchange=e=>{if(e.target.files[0])setPic(e.target.files[0])};
 $('nophoto').onclick=()=>setPic();
 $('sendpic').onclick=async()=>{try{await navigator.share({files:[pic]})}catch(e){if(e.name!=='AbortError'){$('sendpic').hidden=true;$('picnote').hidden=false}}};
+$('addsp').onclick=()=>{spouse().querySelector('input').focus();save()};
 $('add').onclick=()=>{kid().querySelector('.kid').focus();save()};
 $('f').oninput=e=>{e.target.classList.remove('bad');save()};
 $('f').onsubmit=e=>e.preventDefault();
@@ -126,14 +141,14 @@ $('copy').onclick=()=>{const done=()=>$('copy').textContent='کپی شد. حال
 // clearing cannot be undone, so a form with something in it needs a second tap
 const NEXT=$('next').textContent;let sure=0;
 const calm=()=>{clearTimeout(sure);sure=0;$('next').textContent=NEXT};
-$('next').onclick=()=>{if(!sure&&(T.some(i=>val(i))||kids().some(a=>a[0])||pic)){$('next').textContent='اول ارسال کرده‌اید؟ برای پاک شدن دوباره بزنید';sure=setTimeout(calm,6000);return}
-  calm();T.forEach(i=>{$(i).value='';$(i).classList.remove('bad')});mark($('sex'));$('kids').innerHTML='';kid();$('dsp').open=$('dki').open=false;$('dead').checked=false;$('deathbox').hidden=true;setPic();$('msg').textContent='';save();scrollTo(0,0);$('name').focus()};
+$('next').onclick=()=>{if(!sure&&(T.some(i=>val(i))||kids().some(a=>a[0])||spouses().some(a=>a.some(Boolean))||pic)){$('next').textContent='اول ارسال کرده‌اید؟ برای پاک شدن دوباره بزنید';sure=setTimeout(calm,6000);return}
+  calm();T.forEach(i=>{$(i).value='';$(i).classList.remove('bad')});mark($('sex'));$('kids').innerHTML='';kid();$('sps').innerHTML='';spouse();$('dsp').open=$('dki').open=false;$('dead').checked=false;$('deathbox').hidden=true;setPic();$('msg').textContent='';save();scrollTo(0,0);$('name').focus()};
 pair($('sex'),'مرد','زن');
 let d;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(d&&d.v===3){$('dead').checked=d.d;$('deathbox').hidden=!d.d;T.forEach((i,n)=>$(i).value=d.t[n]||'');mark($('sex'),d.s);d.k.forEach(a=>kid(...a))}
-if(!$('kids').children.length)kid();
+if(d&&(d.v===3||d.v===4)){$('dead').checked=d.d;$('deathbox').hidden=!d.d;T.forEach((i,n)=>$(i).value=d.t[n]||'');(d.p||[]).forEach(a=>spouse(a));mark($('sex'),d.s);d.k.forEach(a=>kid(...a))}
+if(!$('kids').children.length)kid();if(!$('sps').children.length)spouse();
 // a saved draft reopens the sections that hold something
-$('dsp').open=['spouse','sfather','smother','sbirth'].some(i=>val(i));$('dki').open=kids().some(a=>a[0]);
+$('dsp').open=spouses().some(a=>a.some(Boolean));$('dki').open=kids().some(a=>a[0]);
 save();
 }
 </script></body></html>
