@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<title>فرم پدران و مادران</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:only light;--ink:#17323a;--soft:#4f666d;--line:#7fa3aa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 Vazirmatn,Tahoma,"Geeza Pro",sans-serif}
+header{background:#007c89;color:#fff;padding:18px 16px 14px;border-bottom:6px solid #ffd23f}
+header>*,form{max-width:560px;margin-inline:auto}
+h1{font-size:32px;line-height:1.2;margin-block:0}h1 span{display:block;font-size:22px;font-weight:600;color:#ffe27a;margin-top:4px}
+header p{margin-block:6px 0}
+form{padding:12px 16px 32px}
+.tip{margin:4px 0 0;font-size:16px;color:var(--soft)}
+input[type=text]{display:block;width:100%;height:52px;font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:0 12px}
+input.bad{border:3px solid #e07a10}
+:focus-visible{outline:3px solid #f08a24;outline-offset:1px}
+.who{padding:10px 0 14px}.who+.who{border-top:1.5px solid var(--edge,#c9dade)}
+.who>label{display:block;font-weight:700}.who>label i{font-style:normal;font-weight:400;font-size:16px;color:var(--soft)}
+.row{display:flex;gap:8px;margin-top:8px;align-items:center}.row input[type=text]{flex:1;padding:0 10px}
+button,.pick{font:inherit;color:inherit;cursor:pointer;min-height:52px;border-radius:8px;border:1.5px solid var(--line);background:#fff;padding:0 14px}
+.pick{flex:none;width:92px;padding:0;line-height:49px;text-align:center;font-weight:700;overflow:hidden}
+.pick img{display:block;width:100%;height:49px;object-fit:cover}
+.file{position:absolute;opacity:0;width:1px;height:1px;flex:none}.file:focus-visible+*{outline:3px solid #f08a24}
+.two{display:flex;gap:8px;margin-top:8px}.two button{flex:1;font-weight:700}
+.two [aria-pressed=true]{border:2.5px solid var(--ink)}.two [aria-pressed=true]::before{content:"✓ "}
+.two .m[aria-pressed=true]{background:#bfeaf1}.two .f[aria-pressed=true]{background:#ffd3e4}
+details{margin-top:14px;border:1.5px solid;border-radius:8px;padding:0 12px}
+summary{display:flex;align-items:center;gap:8px;min-height:60px;font-size:21px;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary b{flex:1}summary::after{content:"+";font-size:30px;line-height:1}details[open] summary::after{content:"−"}
+#g1{background:#e3f6f8;border-color:#5fb3bd;--edge:#a9d8de}#g1 summary{color:#00616b}
+#g2{background:#ffe9f1;border-color:#e58bb0;--edge:#f3bcd2}#g2 summary{color:#b01552}
+#g3{background:#fff3c4;border-color:#dba520;--edge:#ecd078}#g3 summary{color:#8a4300}
+#send{display:block;width:100%;border:0;padding:0;text-align:center;margin-top:26px;background:#0b8043;color:#fff;font-size:21px;font-weight:700;line-height:60px;border-radius:8px;text-decoration:none}
+button#send{background:#5d7f87;font-size:19px}
+#only{margin:24px 0 -14px;font-size:16px}
+#sendpic{width:100%;margin-top:10px;background:#0b8043;color:#fff;border:0;font-size:19px;font-weight:700;line-height:1.4;padding:8px 14px}
+#copy,#next{width:100%;margin-top:10px}
+[hidden]{display:none!important}
+</style></head><body>
+<header><h1>پدران و مادران ما <span>(اسماعیل‌زهی / شه‌بخش)</span></h1><p>نام همسر، خواهر و دختر لازم نیست.</p></header>
+<form id="f" autocomplete="off">
+<div id="me"></div>
+<p class="tip">هر چه را نمی‌دانید خالی بگذارید. اگر سال وفات را نمی‌دانید، بنویسید «مرحوم». به جای نام مادر می‌توانید بنویسید «دخترِ فلانی».</p>
+<details id="g1" open><summary><b>پدر و مادر</b></summary></details>
+<details id="g2"><summary><b>پدربزرگ‌ها و مادربزرگ‌ها</b></summary></details>
+<details id="g3"><summary><b>یک نسل بالاتر</b></summary></details>
+<div class="who"><label for="up">پدرانِ بالاتر <i>(اگر می‌دانید، به ترتیب)</i></label><input type="text" id="up" placeholder="مثلاً علی، پسر حسن، پسر رضا"></div>
+<p id="only">جواب شما فقط برای امین فرستاده می‌شود</p>
+<div id="sendbox"></div>
+<button type="button" id="copy" hidden>اگر واتس‌اپ باز نشد: کپی متن</button>
+<button type="button" id="sendpic" hidden>۲. ارسال عکس‌ها (در واتس‌اپ امین را انتخاب کنید)</button>
+<p class="tip" id="picnote" hidden>عکس همراه متن فرستاده نمی‌شود. بعد از فرستادن متن، عکس‌ها را به همان ترتیب در همان گفتگو بفرستید.</p>
+<button type="button" id="next">فرم خالی برای نفر بعدی</button>
+</form>
+<script>
+{
+// WhatsApp number that receives the answers (country code, digits only)
+const TO='41787001620',KEY='shajareh-ajdad';
+const $=i=>document.getElementById(i);
+// A person's id is the path upwards: '' = the one who fills the form, 'f' = father, 'fm' = father's mother ...
+const IDS=[''].concat(['f','m'],['ff','fm','mf','mm'],['fff','ffm','fmf','fmm','mff','mfm','mmf','mmm']);
+const rel=id=>id.split('').reverse().map(c=>c==='f'?'پدر':'مادر').join('ِ ');
+const pics={};let sex='',share=false,shown=null,sure=0;
+const el=(id,k)=>$('p'+id+'-'+k),val=(id,k)=>el(id,k).value.trim();
+IDS.forEach(id=>{const d=document.createElement('div'),p='p'+id+'-';d.className='who';
+  d.innerHTML=`<label for="${p}n" id="${p}l"></label><input type="text" id="${p}n">`
+    +(id?'':'<div class="two" role="group" aria-label="مرد یا زن"><button type="button" class="m">مرد</button><button type="button" class="f">زن</button></div>')
+    +`<div class="row"><input type="text" id="${p}b" placeholder="سال تولد" aria-label="سال تولد">`
+    +`<input type="text" id="${p}d" placeholder="سال وفات" aria-label="سال وفات"${id?'':' hidden'}>`
+    +`<input type="file" class="file" id="${p}p" accept="image/*"><label class="pick" for="${p}p">+ عکس</label></div>`;
+  (id?$('g'+id.length):$('me')).append(d);
+  el(id,'p').onchange=e=>{if(e.target.files[0])setPic(id,e.target.files[0])}});
+const two=[...document.querySelectorAll('.two button')];
+const mark=v=>{sex=v||'';two.forEach(b=>b.setAttribute('aria-pressed',b.textContent===sex))};
+two.forEach(b=>b.onclick=()=>{mark(b.textContent);save()});
+function labels(){IDS.forEach(id=>{const l=el(id,'l');if(!id){l.textContent='نام شما';return}
+  const c=id.slice(0,-1),v=c&&val(c,'n'),n=/^دختر/.test(v)?'':v,w=id.slice(-1)==='f'?'پدرِ ':'مادرِ ';
+  l.textContent=n?w+n:rel(id);if(n){const i=document.createElement('i');i.textContent=` (${rel(id)})`;l.append(i)}})}
+const withPic=()=>IDS.filter(id=>pics[id]);
+function text(){const l=['پدران و مادران'];
+  IDS.forEach(id=>{const a=[val(id,'n')||(val(id,'b')||val(id,'d')||pics[id]?'؟':'')];if(!a[0])return;
+    if(!id&&sex)a[0]+=` (${sex})`;if(val(id,'b'))a.push('تولد '+val(id,'b'));if(id&&val(id,'d'))a.push(/[0-9۰-۹٠-٩]/.test(val(id,'d'))?'وفات '+val(id,'d'):val(id,'d'));
+    l.push((id?rel(id):'نام')+': '+a.join('، '))});
+  if($('up').value.trim())l.push('بالاتر: '+$('up').value.trim());
+  if(withPic().length)l.push('عکس‌ها جداگانه، به ترتیب: '+withPic().map(id=>id?rel(id):'خودم').join('، '));return l.join('\n')}
+// The link exists only once the name is filled, and is redrawn only when the text differs:
+// leaving a field fires 'change' in the middle of a tap, and replacing the link then would lose the tap.
+function drawSend(){const ok=!!val('','n'),now=ok+'|'+share+'|'+text();if(now===shown)return;shown=now;
+  $('copy').hidden=!ok;$('copy').textContent='اگر واتس‌اپ باز نشد: کپی متن';
+  const e=document.createElement(ok?'a':'button');e.id='send';e.textContent=!ok?'اول نام خودتان را بنویسید':share?'۱. ارسال متن به امین':'ارسال به امین در واتس‌اپ';
+  if(ok){e.href=`https://wa.me/${TO}?text=`+encodeURIComponent(text());e.target='_blank';e.rel='noopener'}
+  else{e.type='button';e.onclick=()=>{el('','n').classList.add('bad');el('','n').focus()}}
+  $('sendbox').innerHTML='';$('sendbox').append(e)}
+function save(){labels();drawSend();
+  try{localStorage.setItem(KEY,JSON.stringify({s:sex,u:$('up').value,p:IDS.map(id=>['n','b','d'].map(k=>el(id,k).value))}))}catch(e){}}
+// WhatsApp links carry text only, so photos go in a second step through the phone's share sheet
+function setPic(id,f){const b=document.querySelector(`label.pick[for="p${id}-p"]`),o=b.querySelector('img');if(o)URL.revokeObjectURL(o.src);
+  if(f){pics[id]=f;const i=new Image();i.alt='عکس انتخاب‌شده، برای تغییر بزنید';i.src=URL.createObjectURL(f);b.textContent='';b.append(i)}
+  else{delete pics[id];b.textContent='+ عکس';el(id,'p').value=''}
+  const all=withPic().map(i=>pics[i]);share=false;try{share=!!all.length&&!!navigator.canShare&&navigator.canShare({files:all})}catch(e){}
+  $('sendpic').hidden=!share;$('picnote').hidden=!all.length||share;save()}
+$('sendpic').onclick=async()=>{try{await navigator.share({files:withPic().map(i=>pics[i])})}catch(e){if(e.name!=='AbortError'){$('sendpic').hidden=true;$('picnote').hidden=false}}};
+$('f').oninput=e=>{e.target.classList.remove('bad');save()};
+$('f').addEventListener('change',save);
+$('f').onsubmit=e=>e.preventDefault();
+$('copy').onclick=()=>{const done=()=>$('copy').textContent='کپی شد. حالا در واتس‌اپ بچسبانید (Paste)';
+  const old=()=>{const a=document.createElement('textarea');a.value=text();document.body.append(a);a.select();document.execCommand('copy')&&done();a.remove()};
+  try{navigator.clipboard.writeText(text()).then(done,old)}catch(e){old()}};
+// clearing cannot be undone, so a form with something in it needs a second tap
+const NEXT=$('next').textContent,calm=()=>{clearTimeout(sure);sure=0;$('next').textContent=NEXT};
+const texts=()=>[...document.querySelectorAll('input[type=text]')];
+$('next').onclick=()=>{if(!sure&&(texts().some(i=>i.value.trim())||withPic().length)){$('next').textContent='اول ارسال کرده‌اید؟ برای پاک شدن دوباره بزنید';sure=setTimeout(calm,6000);return}
+  calm();texts().forEach(i=>{i.value='';i.classList.remove('bad')});mark();withPic().forEach(id=>setPic(id));$('g1').open=true;$('g2').open=$('g3').open=false;save();scrollTo(0,0);el('','n').focus()};
+let d;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+mark(d&&d.s);
+if(d&&d.p){$('up').value=d.u||'';IDS.forEach((id,n)=>['n','b','d'].forEach((k,j)=>el(id,k).value=(d.p[n]||[])[j]||''))}
+['g2','g3'].forEach((g,n)=>$(g).open=IDS.some(id=>id.length===n+2&&['n','b','d'].some(k=>val(id,k))));
+save();
+}
+</script></body></html>
